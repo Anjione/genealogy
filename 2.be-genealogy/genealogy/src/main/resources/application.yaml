@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: genealogy
+  datasource:
+    # Kết nối đến container MariaDB chạy trên cổng 3306 ở máy local của bạn
+    url: jdbc:mariadb://localhost:3306/db_genealogy
+    username: an_developer
+    password: an_password_123
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MariaDBDialect
+    hibernate:
+      # ddl-auto: update giúp tự động tạo/cập nhật bảng dựa trên Entity nếu DB chưa có
+      ddl-auto: update
+    show-sql: true # In câu lệnh SQL ra console để bạn dễ debug theo dõi
+    properties:
+      hibernate:
+        format_sql: true # Định dạng SQL in ra cho dễ đọc
+
+server:
+  port: 8080 # Backend sẽ chạy ở cổng 8080
